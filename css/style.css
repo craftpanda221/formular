@@ -130,7 +130,7 @@ img {
 
 #reklamniPlochaIn{
   height: 0px;
-  background-image: url("../reklama/reklama1.png");
+  background-image: url("../reklama/reklama3.png");
   background-attachment: fixed; /* Zafixuje obrázek vůči oknu prohlížeče */
   background-position: center;  /* Zarovná obrázek na střed obrazovky */
   background-size: cover;       /* Roztáhne obrázek tak, aby pokryl celou plochu */
@@ -349,6 +349,70 @@ button:focus-visible,
 .clenoveTabulka tr > td:first-child { border-left: 0; }
 .clenoveTabulka tr > td:last-child { border-right: 0; }
 .clenoveTabulka > tbody:first-of-type > tr:first-child > td { border-top: 0; }
+
+/* ===========================================================
+   VEDOUCÍ JE ZÁROVEŇ POVĚŘENÝ KOORDINACÍ (řádek pod vedoucím)
+   =========================================================== */
+
+/* zaškrtávací políčko vlevo, popisek vedle něj */
+#id_poveren_koordinaci {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+#id_poveren_koordinaci .popisek {
+  background: transparent;
+  color: var(--ink-700);
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  /* vedoucí a řádek pod ním tvoří jednu kartu */
+  .clenoveTabulka > tbody > tr:has(+ tr #id_poveren_koordinaci) {
+    margin-bottom: 0;
+    padding-bottom: 4px;
+    border-bottom: 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+  }
+
+  .clenoveTabulka > tbody > tr:has(#id_poveren_koordinaci) {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+  }
+
+  .clenoveTabulka > tbody > tr:has(#id_poveren_koordinaci) > td {
+    padding: 12px 0 2px;
+    margin-top: 6px;
+    border-top: 1px dashed var(--ink-300);
+  }
+
+  /* popisky polí ("Jméno a příjmení" apod.) se u tohoto řádku nepoužijí */
+  .clenoveTabulka > tbody > tr:has(#id_poveren_koordinaci) > td::before {
+    content: none;
+  }
+
+  #id_poveren_koordinaci .popisek {
+    font-size: 14px;
+  }
+}
+
+/* ===========================================================
+   5. specifika práce a pracoviště
+   =========================================================== */
+
+#id_povoleni_ke_vstupu{
+  vertical-align: middle;
+}
+
+.datumy{
+  display: flex;
+  gap: 5px;
+}
 
 /* ===========================================================
    OOPP (buňka člena + piktogramy)

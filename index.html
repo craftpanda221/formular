@@ -14,7 +14,7 @@
 <body>
 <header class="hero">
     <h1>Formulář pro plánování prací ve výškách</h1>
-    <p class="podtitulek">Obsah formuláře je v souladu s ustanovením v §&nbsp;102 a ustanovení o koordinaci v §&nbsp;103 zákona č.&nbsp;262/2006 Sb.</p>
+    <p class="podtitulek">Obsah formuláře/dohody je v souladu s § 5 zákona č. 309/2006 Sb a s §101 a § 102 zákona č. 262/2006 Sb</p>
 </header>
 
 <!-- ====================== FORMULÁŘ ======================== -->
@@ -44,7 +44,7 @@
             <td><input type="text" name="telefonZadavatel" id="id_telefonZadavatel"></td>
         </tr>
         <tr>
-            <td class="nadpis_Sekce" colspan="4">3. Majitel pozemku/stromu:</td>
+            <td class="nadpis_Sekce" colspan="4">3. Kontaktní osoba v místě práce:</td>
         </tr>
         <tr>
             <td class="popisek">Jméno a příjmení:</td>
@@ -69,26 +69,30 @@
                     </colgroup>
                     <tbody>
                         <tr>
-                            <td></td>
+                            <td class="popisek"></td>
                             <td class="popisek">Jméno a příjmení:</td>
                             <td class="popisek">Činnost:</td>
                             <td class="popisek">Kvalifikace:</td>
                             <td class="popisek">OOPP:</td>
-                            <td class="popisek">Zdravotní způsobilost:</td>
+                            <td class="popisek">Je zdravotně způsobilí pro dané kvalifikace:</td>
                         </tr>
                         <tr>
                             <td class="popisek">Vedoucí pracovník:</td>
                             <td><input type="text" name="vedouci_jmeno" id="id_vedouci_jmeno"></td>
                             <td><input type="text" name="vedouci_cinnost" id="id_vedouci_cinnost"></td>
-                            <td><input type="text" name="vedouci_kvalifikace" id="id_vedouci_kvalifikace"></td>
+                            <td><input type="text" list="kvalifikace_datalist" name="vedouci_kvalifikace" id="id_vedouci_kvalifikace"></td>
                             <td class="ooppCell" id="vedouciOopp"></td>
                             <td class="zdravCell"><input type="checkbox" name="vedouci_zdravotni_zpusobilost" aria-label="Zdravotní způsobilost"></td>
+                        </tr>
+                        <tr>
+                            <td class="popisek"></td>
+                            <td colspan="5"><div id="id_poveren_koordinaci"><label class="popisek">Vedoucí pracovník je zároveň pověřený koordinací mezi subjekty</label><input type="checkbox" name="poveren_koordinaci"></div></td>
                         </tr>
                         <tr>
                             <td class="popisek">Pracovník pověřený koordinací mezi subjekty:</td>
                             <td><input type="text" name="koordinator_jmeno" id="id_koordinator_jmeno"></td>
                             <td><input type="text" name="koordinator_cinnost" id="id_koordinator_cinnost"></td>
-                            <td><input type="text" name="koordinator_kvalifikace" id="id_koordinator_kvalifikace"></td>
+                            <td><input type="text" list="kvalifikace_datalist" name="koordinator_kvalifikace" id="id_koordinator_kvalifikace"></td>
                             <td class="ooppCell" id="koordinatorOopp"></td>
                             <td class="zdravCell"><input type="checkbox" name="koordinator_zdravotni_zpusobilost" aria-label="Zdravotní způsobilost"></td>
                         </tr>
@@ -107,14 +111,20 @@
             <td class="nadpis_Sekce" colspan="4">5. Specifika práce a pracoviště</td>
         </tr>
         <tr>
-            <td class="popisek">Datum</td>
-            <td><input type="date" name="datum" id="id_datum"></td>
-            <td class="popisek">Místo práce</td>
+            <td class="popisek">Datum započetí práce</td>
+            <td><div class="datumy">
+                <input type="date" name="datum_zapoceti" id="id_datum_zapoceti">
+                <input type="time" name="cas_zapoceti" id="id_cas_zapoceti">
+            </div></td>
+            <td class="popisek">Místo práce:</td>
             <td><input type="text" name="misto_prace" id="id_misto_prace"></td>
         </tr>
         <tr>
-            <td class="popisek">Pracovní doba:</td>
-            <td><input type="text" name="pracovni_doba" id="id_pracovni_doba"></td>
+            <td class="popisek">Datum ukončení práce</td>
+            <td><div class="datumy">
+                <input type="date" name="datum_ukonceni" id="id_datum_ukonceni">
+                <input type="time" name="cas_ukonceni" id="id_cas_ukonceni">
+            </div></td>
             <td class="popisek">Souřadnice:</td>
             <td>
                 <div id="mapCell">
@@ -126,28 +136,34 @@
             </td>
         </tr>
         <tr>
-            <td class="popisek">Max. výška:</td>
+            <td class="popisek">Max. výška výkonu práce:</td>
             <td><input type="text" name="max_vyska" id="id_max_vyska"></td>
-            <td class="popisek">Zařízení:</td>
+            <td class="popisek">Objekt / Zařízení / Strom:</td>
             <td><input type="text" name="zarizeni" id="id_zarizeni"></td>
         </tr>
         <tr>
             <td class="popisek">Práce / činnost:</td>
             <td><textarea name="pracovni_ukon" id="id_pracovni_ukon" rows="1"></textarea></td>
-            <td class="popisek">Strom:</td>
-            <td><input type="text" name="strom" id="id_strom"></td>
+            <td class="popisek">Povolení ke vstupu do místa práce:</td>
+            <td id="povoleni_ke_vstupu"><input type="checkbox" name="povoleni_ke_vstupu" id="id_povoleni_ke_vstupu"></td>
         </tr>
         <tr>
+            <td class="popisek">Jazyk komunikace mezi pracovníky:</td>
+            <td>
+                <input list="seznam_jazyku" id="id_jazyk" name="jazyk" placeholder="Jazyk">
+            </td>
             <td class="popisek">Specifika pracoviště:</td>
-            <td><textarea name="specifika_pracoviste" id="id_specifika_pracoviste" rows="3" placeholder="silnice, oplocení, uzamčení, objekt&nbsp;..."></textarea></td>
+            <td><input type="text" list="seznam_prostoru" name="specifika_pracoviste" id="id_specifika_pracoviste"></textarea></td>
+        </tr>
+        <tr>
             <td class="popisek">Komunikace mezi pracovníky:</td>
-            <td colspan="3">
+            <td  colspan="3">
                 <div class="komunikaceFlex">
                     <label class="komunikaceItem"><input type="checkbox" name="komunikace_slovne"> slovně</label>
                     <label class="komunikaceItem"><input type="checkbox" name="komunikace_telefon"> telefon</label>
                     <label class="komunikaceItem"><input type="checkbox" name="komunikace_komunikator"> komunikátor</label>
                     <label class="komunikaceItem"><input type="checkbox" name="komunikace_vysilacka"> vysílačka</label>
-                    <label class="komunikaceItem"><input type="checkbox" name="komunikace_jine_signaly"> jiné signály</label>
+                    <label class="komunikaceItem"><input type="checkbox" name="komunikace_signaly_rukama"> signály rukama</label>
                 </div>
             </td>
         </tr>
@@ -159,7 +175,20 @@
             <td class="popisek" colspan="2">Znázornění situace:</td>
         </tr>
         <tr>
-            <td colspan="2"><textarea name="postup_prace" id="id_postup_prace" rows="10" placeholder="Kdo? Kde? Jak? Kdy? Technologie? Vybavení?&#10;1.&#10;2."></textarea></td>
+            <td colspan="2">
+                <textarea name="postup_prace" id="id_postup_prace" rows="10">
+1. Meeting všech zúčastněných
+  - Představení plánu práce 
+  - Představení rizik a z nich vyplývající opatření 
+  - Představení záchranného plánu
+2. Podepsání tohoto formuláře všemi zúčastněnými
+3. Vyznačení – zabezpečení pracovního prostoru dle znázornění situace a opatření vyplývajících z rizik
+4. Příprava OOPP, vybavení, materiálu
+5. Práce ve výškách, ve stísněných prostorách
+6. Ukončení práce
+7. Úklid
+8. Předání pracoviště majiteli, osobě odpovědné za provoz</textarea>
+            </td>
             <td colspan="2" onclick="openEditor()" id="fotoCell" style="cursor:pointer; text-align:center;">Klikni pro vložení obrázku</td>
         </tr>
         <tr>
@@ -187,6 +216,7 @@
                 <div class="vybaveniItem"><label class="popisekPrvniPomoc">Je na pracovišti lékárnička?</label><input type="checkbox" name="vybaveni_lekarnicka"></div>
                 <div class="vybaveniItem"><label class="popisekPrvniPomoc">Je na pracovišti druhý lezec který má vhodné OOPP, ovládá první pomoc a evakuaci?</label><input type="checkbox" name="vybaveni_druhy_lezec"></div>
                 <div class="vybaveniItem"><label class="popisekPrvniPomoc">Je na pracovišti evakuační sada?</label><input type="checkbox" name="vybaveni_evakuacni_sada"></div>
+                <div class="vybaveniItem"><label class="popisekPrvniPomoc">Trvalý dohled druhým pracovníkem</label><input type="checkbox" name="trvaly_dohled"></div>
                 </div>
             </td>
         </tr>
@@ -194,7 +224,7 @@
             <td class="nadpis_Sekce" colspan="4">9. Ověření a podpis</td>
         </tr>
         <tr>
-            <td colspan="4" id="podpisPopis">Svým podpisem stvrzuji, že jsem byl seznámen s jednotlivými body tohoto plánu a porozuměl jsem všem pokynům.</td>
+            <td colspan="4" id="podpisPopis">Svým podpisem stvrzuji, že jsem byl seznámen s jednotlivými body tohoto formuláře/dohody a porozuměl jsem všem pokynům.</td>
         </tr>
         <tr>
             <td class="popisek">Jméno a příjmení</td>
@@ -341,6 +371,131 @@
 <div id="reklamniPoleDiv">
 </div>
 
+<!-- ===================== DATALISTY ===================== -->
+
+<datalist id="seznam_jazyku">
+    <option value="Albánština">
+    <option value="Angličtina">
+    <option value="Běloruština">
+    <option value="Bengálština">
+    <option value="Bosenština">
+    <option value="Bulharština">
+    <option value="Černohorština">
+    <option value="Čeština">
+    <option value="Dánština">
+    <option value="Egyptská arabština">
+    <option value="Estonština">
+    <option value="Finština">
+    <option value="Francouzština">
+    <option value="Hauština">
+    <option value="Hindština">
+    <option value="Chorvatština">
+    <option value="Indonéština">
+    <option value="Irština">
+    <option value="Islandština">
+    <option value="Italština">
+    <option value="Japonština">
+    <option value="Katalánština">
+    <option value="Litevština">
+    <option value="Lotyština">
+    <option value="Lucemburština">
+    <option value="Maďarština">
+    <option value="Makedonština">
+    <option value="Maltština">
+    <option value="Mandarínská čínština">
+    <option value="Maráthština">
+    <option value="Moderní standardní arabština">
+    <option value="Němčina">
+    <option value="Nigerijský pidžin">
+    <option value="Nizozemština">
+    <option value="Norština">
+    <option value="Polština">
+    <option value="Portugalština">
+    <option value="Rétorománština">
+    <option value="Rumunština">
+    <option value="Ruština">
+    <option value="Řečtina">
+    <option value="Slovenština">
+    <option value="Slovinština">
+    <option value="Srbština">
+    <option value="Svahilština">
+    <option value="Španělština">
+    <option value="Švédština">
+    <option value="Telugština">
+    <option value="Turečtina">
+    <option value="Ukrajinština">
+    <option value="Urdština">
+    <option value="Vietnamština">
+</datalist>
+
+<datalist id="kvalifikace_datalist">
+    <option value="IRATA L1">
+    <option value="IRATA L2">
+    <option value="IRATA L3">
+    <option value="European Tree Worker">
+    <option value="ČCA Stromolezec">
+    <option value="ČCA Pozemní pracovník">
+    <option value="ČCA Konzultant">
+    <option value="ABA">
+    <option value="GWO BST">
+    <option value="GWO BTT">
+    <option value="IPAF">
+    <option value="Obsluha motorové pily - základní">
+    <option value="Obsluha motorové pily - těžba dříví">
+    <option value="Obsluha zdvihacích zařízení A">
+    <option value="Obsluha zdvihacích zařízení B">
+    <option value="Vazač břemen">
+    <option value="Signalista">
+    <option value="Práce ve výškách Třída 1 střechy a konstrukce">
+    <option value="Práce ve výškách Třída 2 Lanové přístupy">
+    <option value="Práce ve výškách Stromolezení">
+    <option value="Práce ve výškách Evakuace z lanových drah">
+    <option value="Práce ve výškách Třída 1 Stísněné prostory">
+    <option value="ITRA 1">
+    <option value="ITRA 2">
+    <option value="ITRA 3">
+    <option value="ITRA Instructor">
+    <option value="Kurz první pomoci">
+    <option value="Kurz evakuace z výšky">
+    <option value="Jeřábník">
+    <option value="Lešenář">
+    <option value="FISAT 1">
+    <option value="FISAT 2">
+    <option value="FISAT 3">
+    <option value="Tesař">
+    <option value="Klempíř">
+    <option value="Pokrývač">
+    <option value="Údržbář">
+    <option value="Elektrikář">
+    <option value="Elektromechanik">
+    <option value="Elektrotechnik">
+    <option value="Montér">
+    <option value="Elektromontér">
+    <option value="Revizní technik">
+</datalist>
+
+<datalist id="seznam_prostoru">
+  <option value="Hala">
+  <option value="Kancelářská budova">
+  <option value="Lesní porost">
+  <option value="Mostní konstrukce">
+  <option value="Objekt">
+  <option value="Oplocený pozemek">
+  <option value="Průmyslový areál">
+  <option value="Sklad">
+  <option value="Staveniště">
+  <option value="Stísněný prostor">
+  <option value="Stožár">
+  <option value="Stroj">
+  <option value="Střecha">
+  <option value="Šachta">
+  <option value="Uzavřený prostor">
+  <option value="Venkovní prostor">
+  <option value="Veřejná komunikace">
+  <option value="Vnitřní prostor">
+  <option value="Vodní plocha">
+  <option value="Výkop">
+</datalist>
 
 <script src="js/core.js"></script>
 <script src="js/risks.js"></script>
