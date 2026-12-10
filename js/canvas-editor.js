@@ -6,6 +6,7 @@
 
 let canvas = null;
 let fileDialogOpened = false;
+let mainColor = "black";
 
 function initCanvas() {
     if (canvas) return; // už inicializováno, nedělat znovu
@@ -297,6 +298,8 @@ function toggleColors() {
 function setColor(color) {
     canvas.freeDrawingBrush.color = color;
 
+    mainColor = color;
+
     document.getElementById('colorPanel').style.display = 'none';
 
     activeOhraniceni();
@@ -337,7 +340,7 @@ function activeOhraniceni(){
 //                                                                                                                                ====================== TEXT =========================
 function addText() {
     canvas.isDrawingMode = false;
-    const text = new fabric.IText('Text', { left: 100, top: 100 });
+    const text = new fabric.IText('Text', { left: 100, top: 100, fill: mainColor });
     canvas.add(text);
     saveState();
 }

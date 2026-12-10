@@ -506,6 +506,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.querySelector('[name="koordinator_jmeno"]').addEventListener('input', renderPodpisTable);
 
+    document.querySelector('[name="jmenoPrijmeni"]').addEventListener('input', renderPodpisTable);
+
     document.getElementById('pracovniciTable').addEventListener('input', renderPodpisTable);
 
     // traumatologický plán — výchozí text + propsání místa práce/souřadnic do bodu 6

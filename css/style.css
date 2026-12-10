@@ -324,6 +324,55 @@ button:focus-visible,
 }
 
 /* ===========================================================
+   PODPISY: KONTAKTNÍ OSOBA (poslední řádek, odděleno čarou)
+   =========================================================== */
+
+/* silná čárkovaná čára nad řádkem kontaktní osoby */
+#podpisTable tr.podpisKontakt > td {
+  border-top: 3px dashed var(--ink-400);
+}
+
+/* popisek pod jménem */
+#podpisTable tr.podpisKontakt > td:first-child::after {
+  content: "kontaktní osoba v místě práce";
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+/* OOPP se kontaktní osoby netýká → zatmavená buňka se šrafováním */
+#podpisTable td.podpisOoppNe {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--ink-200) 0 8px,
+    var(--ink-300) 8px 16px
+  );
+}
+
+@media (max-width: 900px) {
+  /* na mobilu je to karta s čárkovaným rámečkem a odstupem od ostatních */
+  #podpisTable > tr.podpisKontakt {
+    margin-top: 20px;
+    border: 2px dashed var(--ink-400);
+  }
+
+  #podpisTable > tr.podpisKontakt > td {
+    border-top: 0;
+  }
+
+  #podpisTable > tr.podpisKontakt > td:first-child::after {
+    font-size: 12px;
+  }
+
+  /* prázdná buňka OOPP se na mobilu schová */
+  #podpisTable > tr.podpisKontakt > td.podpisOoppNe {
+    display: none;
+  }
+}
+
+/* ===========================================================
    4. ČLENOVÉ PRACOVNÍ SKUPINY (vnořená tabulka)
    =========================================================== */
 

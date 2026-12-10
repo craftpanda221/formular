@@ -49,13 +49,25 @@ function renderPodpisTable() {
             createPodpisRow({ jmeno, oopp: getOoppOf(row.querySelector('.ooppCell')) });
         }
     });
+
+        // 👉 kontaktní osoba v místě práce — vždy poslední řádek (OOPP se jí netýká)
+    const kontaktInput = document.querySelector('[name="jmenoPrijmeni"]');
+
+    if (kontaktInput && kontaktInput.value.trim() !== "") {
+        createPodpisRow({ jmeno: kontaktInput.value.trim(), oopp: [], kontakt: true });
+    }
 }
 function createPodpisRow(data) {
 
     const tbody = document.getElementById('podpisTable');
     const row = document.createElement('tr');
 
-    const saved = podpisData[data.jmeno] || {};
+        // podpis kontaktní osoby se ukládá zvlášť (stejné jméno jako u člena = jiný podpis)
+    const klic = data.kontakt ? 'kontakt:' + data.jmeno : data.jmeno;
+
+    const saved = podpisData[klic] || {};
+
+    if (data.kontakt) row.classList.add('podpisKontakt');
 
     const jmenoCell = document.createElement('td');
     jmenoCell.textContent = data.jmeno;
@@ -63,6 +75,7 @@ function createPodpisRow(data) {
     // OOPP člena — jen se propisují z tabulky členů, tady se needitují
     const ooppCell = document.createElement('td');
     ooppCell.classList.add('podpisOopp');
+    if (data.kontakt) ooppCell.classList.add('podpisOoppNe');
     const icons = createOoppIcons(data.oopp);
     if (icons) ooppCell.appendChild(icons);
 
@@ -90,7 +103,7 @@ function createPodpisRow(data) {
     row.appendChild(podpisCell);
 
     podpisCell.onclick = function () {
-        openSignatureModal(podpisCell, row, data.jmeno);
+        openSignatureModal(podpisCell, row, klic);
     };
 
     tbody.appendChild(row);
